@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cloudflare Domain Username & Price Checker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">Cloudflare Registrar</p>
+        <h1>Username & Price Checker</h1>
+        <p class="subhead">
+          Enter a username to see domain availability and estimated pricing for popular TLDs.
+          Availability is estimated via public DNS lookups and may differ from Cloudflare’s registrar status.
+        </p>
+      </header>
+
+      <section class="panel">
+        <form id="checker-form">
+          <label class="field">
+            <span>Username</span>
+            <input
+              type="text"
+              id="username"
+              name="username"
+              placeholder="yourname"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Custom TLDs (comma-separated)</span>
+            <input
+              type="text"
+              id="custom-tlds"
+              name="custom-tlds"
+              placeholder="dev, io, ai"
+              autocomplete="off"
+            />
+          </label>
+
+          <button type="submit">Check availability</button>
+        </form>
+
+        <div class="helper">
+          <h2>Included TLDs</h2>
+          <div class="tld-grid" id="tld-grid"></div>
+        </div>
+      </section>
+
+      <section class="results" aria-live="polite">
+        <div class="results-header">
+          <h2>Results</h2>
+          <div class="legend">
+            <span class="legend-item available">Available</span>
+            <span class="legend-item unavailable">Likely taken</span>
+            <span class="legend-item unknown">Unknown</span>
+          </div>
+        </div>
+        <div id="results-list" class="results-list"></div>
+      </section>
+
+      <footer>
+        <p>
+          Pricing is based on Cloudflare’s common registrar price list. Update the prices in
+          <code>app.js</code> to reflect your latest rates.
+        </p>
+      </footer>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
